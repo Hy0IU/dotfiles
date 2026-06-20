@@ -1,0 +1,26 @@
+
+[[mgr.prepend_keymap]]  
+on   = "<C-q>"
+run  = 'shell -- qlmanage -p "$@"'
+desc = "Quick Look"
+
+[[mgr.prepend_keymap]]
+on = [ "m", "d" ]
+run = '''
+shell --block -- zsh -s "$@" %s <<'EOF'
+for f in "$@"; do
+  [[ "$f" == *.pdf || "$f" == *.PDF ]] || continue
+  touch "/Users/gaoyuan/Downloads/${f:t:r}.md"
+done
+EOF
+'''
+desc = "Create md in Downloads"
+
+[[mgr.prepend_keymap]]
+on   = "l"
+run  = "plugin smart-enter"
+desc = "Enter the child directory, or open the file"
+
+
+
+

@@ -1,0 +1,59 @@
+# 全局配置（对下面所有 Host 生效）每 60 秒发送一次保活包，防止连接断开
+Host *
+  ServerAliveInterval 60
+
+Host xb4
+  HostName connect.westc.seetacloud.com
+  Port 52853
+  User root
+
+Host xb3
+  HostName connect.westc.seetacloud.com
+  Port 39806
+  User root
+
+Host xb2
+  HostName connect.westd.seetacloud.com
+  Port 46976
+  User root
+
+Host xb1
+  HostName connect.westc.seetacloud.com
+  Port 10244
+  User root
+
+Host 32G
+  HostName connect.bjb1.seetacloud.com
+  Port 53887
+  User root
+
+Host 4090
+  HostName connect.nmb1.seetacloud.com
+  Port 48461
+  User root
+
+Host server3
+  HostName connect.cqa1.seetacloud.com
+  Port 36667
+  User root
+
+Host server2
+  HostName connect.cqa1.seetacloud.com
+  Port 42675
+  User root
+
+Host server1
+  HostName connect.cqa1.seetacloud.com
+  Port 39354
+  User root
+
+Host cq1
+  HostName connect.cqa1.seetacloud.com
+  Port 21096
+  User root
+
+Host cq2_4090
+  HostName connect.cqa1.seetacloud.com
+  Port 45965
+  User root
+

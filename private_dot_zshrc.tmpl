@@ -1,0 +1,258 @@
+# =======================================================
+# Zim Framework - 配置开始
+# =======================================================
+
+# -----------------
+# Zsh 基础配置
+# -----------------
+
+# 历史记录：移除重复条目
+setopt HIST_IGNORE_ALL_DUPS
+
+# 按键绑定：使用 emacs 风格
+bindkey -e
+
+# 从 WORDCHARS 中移除路径分隔符
+WORDCHARS=${WORDCHARS//[\/]}
+
+# -----------------
+# 模块配置
+# -----------------
+
+# zsh-autosuggestions：禁用自动 widget 重绑定（需作为 zimrc 最后一个模块）
+ZSH_AUTOSUGGEST_MANUAL_REBIND=1
+
+# zsh-syntax-highlighting：启用的高亮器
+ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)
+
+# -----------------
+# 初始化 Zim 模块
+# -----------------
+
+ZIM_HOME=${ZDOTDIR:-${HOME}}/.zim
+# 下载 zimfw 插件管理器（如果缺失）
+if [[ ! -e ${ZIM_HOME}/zimfw.zsh ]]; then
+  if (( ${+commands[curl]} )); then
+    curl -fsSL --create-dirs -o ${ZIM_HOME}/zimfw.zsh \
+        https://github.com/zimfw/zimfw/releases/latest/download/zimfw.zsh
+  else
+    mkdir -p ${ZIM_HOME} && wget -nv -O ${ZIM_HOME}/zimfw.zsh \
+        https://github.com/zimfw/zimfw/releases/latest/download/zimfw.zsh
+  fi
+fi
+# 安装缺失模块，更新 init.zsh（如果缺失或过期）
+if [[ ! ${ZIM_HOME}/init.zsh -nt ${ZIM_CONFIG_FILE:-${ZDOTDIR:-${HOME}}/.zimrc} ]]; then
+  source ${ZIM_HOME}/zimfw.zsh init
+fi
+# 初始化模块（已加载则跳过，避免 compinit 重复警告）
+if (( ! ${+_comps} )); then
+  source ${ZIM_HOME}/init.zsh
+fi
+
+# -----------------
+# 初始化后模块配置
+# -----------------
+
+# zsh-history-substring-search：上下键历史子串搜索绑定
+zmodload -F zsh/terminfo +p:terminfo
+for key ('^[[A' '^P' ${terminfo[kcuu1]}) bindkey ${key} history-substring-search-up
+for key ('^[[B' '^N' ${terminfo[kcud1]}) bindkey ${key} history-substring-search-down
+for key ('k') bindkey -M vicmd ${key} history-substring-search-up
+for key ('j') bindkey -M vicmd ${key} history-substring-search-down
+unset key
+
+# =======================================================
+# Zim Framework - 配置结束
+# =======================================================
+
+
+# =======================================================
+# Conda 初始化
+# =======================================================
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/opt/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/opt/miniconda3/etc/profile.d/conda.sh" ]; then
+        . "/opt/miniconda3/etc/profile.d/conda.sh"
+    else
+        export PATH="/opt/miniconda3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+
+
+# =======================================================
+# 代理自动同步（读取 macOS 系统代理状态，自动设置终端代理）
+# =======================================================
+function proxy() {
+    local proxy_state=$(scutil --proxy)
+    local http_enabled=$(echo "$proxy_state" | grep "HTTPEnable : 1")
+
+    if [[ -n "$http_enabled" ]]; then
+        local ip=$(echo "$proxy_state" | grep "HTTPProxy" | awk '{print $3}')
+        local port=$(echo "$proxy_state" | grep "HTTPPort" | awk '{print $3}')
+
+        if [[ -z "$ip" ]]; then ip="127.0.0.1"; fi
+        if [[ -z "$port" ]]; then port="7897"; fi
+
+        export http_proxy="http://$ip:$port"
+        export https_proxy="http://$ip:$port"
+        export all_proxy="socks5://$ip:$port"
+
+        echo "✅ 代理已开启 ($ip:$port)"
+    else
+        unset http_proxy https_proxy all_proxy
+        echo "🚫 代理已关闭"
+    fi
+}
+
+proxy
+
+
+# =======================================================
+# fzf 配置
+# =======================================================
+# ==========================================
+# 1. fzf 初始化与基础设置
+# ==========================================
+# 初始化 fzf 的补全和快捷键绑定（替代了原本零散的 key-bindings.zsh 加载）
+source <(fzf --zsh)
+
+# ==========================================
+# 2. 核心遍历工具切换 (完美兼容 Terminal 与 Yazi)
+# ==========================================
+
+# 1. 重新请回这一行！它是让 Yazi 等第三方工具正确搜索文件+文件夹的关键
+# 精准版全局参数：限制 Yazi 的同时，优化全匹配排序机制
+export FZF_DEFAULT_OPTS="--walker=file,dir --scheme=path --tiebreak=begin,length"
+
+# 2. 告诉 fzf 的内置 walker 引擎：在底层直接使用 fd 来实现提速和过滤
+# 这样做既享受了 fd 的快和干净，又不会霸道地覆盖掉 fzf 自身的行为模式
+export FZF_DEFAULT_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git"
+export FZF_CTRL_T_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git"
+export FZF_ALT_C_COMMAND="fd --type=d --hidden --strip-cwd-prefix --exclude .git"
+
+# 3. 配置 Tab 键触发的模糊补全候选列表 (保持不变)
+_fzf_compgen_path() {
+  fd --hidden --exclude .git . "$1"
+}
+_fzf_compgen_dir() {
+  fd --type=d --hidden --exclude .git . "$1"
+}
+
+# ==========================================
+# 3. 预览功能定制 (使用 bat 和 eza)
+# ==========================================
+show_file_or_dir_preview="if [ -d {} ]; then eza --tree --color=always {} | head -200; else bat -n --color=always --line-range :500 {}; fi"
+
+export FZF_CTRL_T_OPTS="--preview '$show_file_or_dir_preview'"
+export FZF_ALT_C_OPTS="--preview 'eza --tree --color=always {} | head -200'"
+
+# 针对 Tab 补全时不同命令的个性化预览
+_fzf_comprun() {
+  local command=$1
+  shift
+
+  case "$command" in
+    cd)           fzf --preview 'eza --tree --color=always {} | head -200' "$@" ;;
+    export|unset) fzf --preview "eval 'echo \${}'"         "$@" ;;
+    ssh)          fzf --preview 'dig {}'                   "$@" ;;
+    *)            fzf --preview "$show_file_or_dir_preview" "$@" ;;
+  esac
+}
+
+# ==========================================
+# 4. 自定义交互式搜索函数
+# ==========================================
+
+# 快捷命令：fif 关键字 -> 过滤文件列表 -> 预览内容
+fif() {
+  if [ ! "$#" -gt 0 ]; then echo "Need a string to search for!"; return 1; fi
+  # 注意：这里改为了双引号，确保变量能被正常解析
+  rg --files-with-matches --no-messages "$1" | fzf --preview "$show_file_or_dir_preview"
+}
+
+# 快捷键 Ctrl+F：在当前目录下实时模糊搜索所有文本，回车用 vim 打开并跳到对应行
+find-in-file() {
+  local file_line_text=$(rg --line-number --no-heading --color=always --smart-case "" 2>/dev/null | fzf --ansi --delimiter : --preview 'bat --color=always --highlight-line {2} {1} 2>/dev/null || head -n 100 {1}')
+  if [[ -n "$file_line_text" ]]; then
+    local file=$(echo "$file_line_text" | cut -d: -f1)
+    local line=$(echo "$file_line_text" | cut -d: -f2)
+    exec </dev/tty
+    vim "$file" +"$line"
+  fi
+}
+zle -N find-in-file
+bindkey '^f' find-in-file
+
+# =======================================================
+# 工具函数
+# =======================================================
+
+# yazi：退出时同步终端工作目录
+function y() {
+    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+    yazi "$@" --cwd-file="$tmp"
+    IFS= read -r -d '' cwd < "$tmp"
+    [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+    rm -f -- "$tmp"
+}
+
+# lazygit：退出时同步终端工作目录
+lg() {
+    export LAZYGIT_NEW_DIR_FILE=~/.lazygit/newdir
+    lazygit "$@"
+    if [ -f $LAZYGIT_NEW_DIR_FILE ]; then
+        cd "$(cat $LAZYGIT_NEW_DIR_FILE)"
+        rm -f $LAZYGIT_NEW_DIR_FILE > /dev/null
+    fi
+}
+
+
+# =======================================================
+# 环境变量与 PATH
+# =======================================================
+
+# API Keys
+export MODELSCOPE_API_KEY="{{ .modelscope_api_key }}"
+
+# 默认编辑器
+export EDITOR=nvim
+export VISUAL=nvim
+
+# 本地 bin 目录
+. "$HOME/.local/bin/env"
+export PATH="$HOME/.local/bin:$PATH"        # Deck.app
+export PATH="$HOME/.npm-global/bin:$PATH"    # npm 全局安装路径
+
+
+# =======================================================
+# 工具初始化
+# =======================================================
+
+# zoxide（智能目录跳转）
+eval "$(zoxide init zsh)"
+
+
+# =======================================================
+# 终端集成
+# =======================================================
+
+# Kiro 编辑器 shell 集成
+[[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)"
+
+# Kitty 终端 shell 集成
+if [[ -n "$KITTY_INSTALLATION_DIR" ]]; then
+    autoload -Uz -- "$KITTY_INSTALLATION_DIR"/shell-integration/zsh/kitty-integration
+    kitty-integration
+fi
+
+
+# starship config
+eval "$(starship init zsh)"
+
+export PATH="/Users/gaoyuan/.local/bin:$PATH"  # Added by Deck.app
