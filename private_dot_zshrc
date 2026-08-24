@@ -21,6 +21,8 @@ WORDCHARS=${WORDCHARS//[\/]}
 
 # zsh-autosuggestions：禁用自动 widget 重绑定（需作为 zimrc 最后一个模块）
 ZSH_AUTOSUGGEST_MANUAL_REBIND=1
+# 忽略以反斜杠结尾的历史（未完成的续行命令），避免 → 补全时变成多行
+ZSH_AUTOSUGGEST_HISTORY_IGNORE='*[\\]'
 
 # zsh-syntax-highlighting：启用的高亮器
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)
@@ -218,7 +220,7 @@ lg() {
 # =======================================================
 
 # API Keys
-export MODELSCOPE_API_KEY="{{ .modelscope_api_key }}"
+export MODELSCOPE_API_KEY="ms-5600596e-9472-4bbb-b6ed-887550b19a06"
 
 # 默认编辑器
 export EDITOR=nvim
@@ -256,3 +258,18 @@ fi
 eval "$(starship init zsh)"
 
 export PATH="/Users/gaoyuan/.local/bin:$PATH"  # Added by Deck.app
+
+# fastfetch
+# # 只在第一个交互式 zsh 终端中显示 fastfetch
+# if [[ -o interactive && -t 1 ]]; then
+#   zsh_count=$(pgrep -u "$USER" -x zsh | wc -l | tr -d ' ')
+#
+#   if [[ "$zsh_count" -le 1 ]]; then
+#     fastfetch --config ~/.config/fastfetch/config.jsonc
+#   fi
+# fi
+
+
+eval $(thefuck --alias)
+# You can use whatever you want as an alias, like for Mondays:
+eval $(thefuck --alias FUCK)

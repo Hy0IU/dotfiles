@@ -6,7 +6,7 @@ config-version = 2
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = [
-  'exec-and-forget borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=3.0'
+  'exec-and-forget borders width=5.0'
 ]
 # Start AeroSpace at login
 start-at-login = true
@@ -44,8 +44,7 @@ automatically-unhide-macos-hidden-apps = false
 # even when they are invisible.
 # This config version is only available since 'config-version = 2'
 # Fallback value (if you omit the key): persistent-workspaces = []
-persistent-workspaces = ["1", "2", "3", "4", "5", "Q", "W", "E",
-                         "R"]
+persistent-workspaces = ["1", "2", "3", "4", "5", "Q", "W", "E","R"]
 
 
 [workspace-to-monitor-force-assignment]
@@ -103,23 +102,31 @@ on-mode-changed = []
 
 [gaps]
 
-inner.horizontal = 5
-inner.vertical = 5
+inner.horizontal = [
+    {monitor."built-in" = 3},
+    6
+]
+
+inner.vertical = [
+    {monitor."built-in" = 3},
+    6
+]
+
 outer.left = [
-    { monitor."built-in" = 7 },
-    15
+    { monitor."built-in" = 6 },
+    9
 ]
 outer.bottom = [
-    { monitor."built-in" = 7 },
-    15
+    { monitor."built-in" = 6 },
+    9
 ]
 outer.top = [
-    { monitor."built-in" = 7 },
-    15
+    { monitor."built-in" = 6 },
+    9
 ]
 outer.right = [
-    { monitor."built-in" = 7 },
-    15
+    { monitor."built-in" = 6 },
+    9
 ]
 
 # 'main' binding mode declaration
@@ -160,10 +167,12 @@ outer.right = [
     alt-comma = 'layout accordion horizontal vertical'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#focus
-    alt-left  = 'focus left'
-    alt-down  = 'focus down'
-    alt-up    = 'focus up'
-    alt-right = 'focus right'
+    #alt-left  = 'focus left'
+    #alt-down  = 'focus down'
+    #alt-up    = 'focus up'
+    #alt-right = 'focus right'
+    alt-u = 'focus left'
+    alt-i = 'focus right'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move
     alt-shift-h = 'move left'
@@ -290,9 +299,9 @@ if.app-id = 'com.microsoft.edgemac'
 run = 'layout tiling'
 
 # 音乐播放器 (网易云音乐)
-[[on-window-detected]]
-if.app-id = 'com.netease.163music'
-run = 'layout tiling'
+#[[on-window-detected]]
+#if.app-id = 'com.netease.163music'
+#run = 'layout tiling'
 
 # kiro
 [[on-window-detected]]
@@ -352,6 +361,22 @@ run = 'layout tiling'
 # com.qoder.ide
 [[on-window-detected]]
 if.app-id = 'com.qoder.ide'
+run = 'layout tiling'
+
+# 微信
+[[on-window-detected]]
+if.app-id = 'com.tencent.xinWeChat'
+#run = ['layout floating', 'move-node-to-workspace R']
+run = 'layout floating'
+
+# cursor
+[[on-window-detected]]
+if.app-id = 'com.todesktop.230313mzl4w4u92'
+run = 'layout tiling'
+
+# word
+[[on-window-detected]]
+if.app-id = 'com.microsoft.Word'
 run = 'layout tiling'
 
 

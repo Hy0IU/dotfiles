@@ -2,58 +2,72 @@
 Host *
   ServerAliveInterval 60
 
-Host xb4
-  HostName connect.westc.seetacloud.com
-  Port 52853
-  User root
-
-Host xb3
-  HostName connect.westc.seetacloud.com
-  Port 39806
-  User root
-
-Host xb2
-  HostName connect.westd.seetacloud.com
-  Port 46976
-  User root
-
-Host xb1
-  HostName connect.westc.seetacloud.com
-  Port 10244
-  User root
-
-Host 32G
-  HostName connect.bjb1.seetacloud.com
-  Port 53887
-  User root
-
-Host 4090
-  HostName connect.nmb1.seetacloud.com
-  Port 48461
-  User root
-
-Host server3
-  HostName connect.cqa1.seetacloud.com
-  Port 36667
-  User root
-
-Host server2
-  HostName connect.cqa1.seetacloud.com
-  Port 42675
-  User root
-
-Host server1
-  HostName connect.cqa1.seetacloud.com
-  Port 39354
-  User root
-
-Host cq1
-  HostName connect.cqa1.seetacloud.com
-  Port 21096
-  User root
-
-Host cq2_4090
+Host cq2-4090
   HostName connect.cqa1.seetacloud.com
   Port 45965
   User root
 
+Host cq3-4090
+  HostName connect.cqa1.seetacloud.com
+  Port 42112
+  User root
+
+Host cq4-4090
+  HostName connect.cqa1.seetacloud.com
+  Port 17385
+  User root
+
+Host cq5-4090
+HostName connect.cqa1.seetacloud.com
+Port 40381
+User root
+
+Host cq6-4090
+  HostName connect.cqa1.seetacloud.com
+  Port 41103
+  User root
+
+Host cq7-4090
+  HostName connect.cqa1.seetacloud.com 
+  Port 41483
+  User root
+
+Host cq8-4090
+  HostName connect.cqa1.seetacloud.com 
+  Port 24814
+  User root
+
+Host cq9-4090
+  HostName connect.cqa1.seetacloud.com 
+  Port 41889
+  User root
+
+Host cq1-4090
+  HostName connect.cqa1.seetacloud.com 
+  Port 11025
+  User root
+ 
+Host cq10-4090
+  HostName connect.cqa1.seetacloud.com 
+  Port 47689
+  User root
+ 
+Host cq11-4090
+  HostName connect.cqa1.seetacloud.com 
+  Port 29851
+  User root
+
+Host cq12-4090
+  HostName connect.cqa1.seetacloud.com 
+  Port 38062
+  User root
+
+Host cq13-4090
+  HostName connect.cqa1.seetacloud.com 
+  Port 49431
+  User root
+
+Host cq14-4090
+  HostName connect.cqa1.seetacloud.com 
+  Port 26864
+  User root
