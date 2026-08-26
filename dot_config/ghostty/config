@@ -10,8 +10,9 @@ font-family = "JetBrains Mono"
 font-family = "PingFang SC"
 font-size = 16
 
-# ---------- 主题（对应 kitty include Catppuccin-Macchiato）----------
-theme = "Catppuccin Macchiato"
+# ---------- 主题 ----------
+# 注释掉 theme 以使用 Ghostty 自带默认配色，借此与 kitty(Catppuccin Macchiato) 区分
+# theme = "Catppuccin Macchiato"
 
 # ---------- 窗口（对应 kitty window_padding_width）----------
 # 注意：kitty 支持四边不同，ghostty 只有 x / y 两个维度（取 kitty 最终值 15）
