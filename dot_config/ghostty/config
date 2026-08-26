@@ -1,0 +1,75 @@
+# ============================================================
+# Ghostty 配置文件（对照 kitty.conf 迁移）
+# 路径: ~/.config/ghostty/config
+# 保存后自动重载（或 super+shift+,）
+# ============================================================
+
+# ---------- 字体（对应 kitty font_*）----------
+font-family = "JetBrains Mono"
+font-family = "PingFang SC"          # 中文回退
+font-size = 16
+
+# ---------- 主题（对应 kitty include Catppuccin-Macchiato）----------
+theme = "Catppuccin Macchiato"
+
+# ---------- 窗口（对应 kitty window_padding_width）----------
+# 注意：kitty 支持四边不同，ghostty 只有 x / y 两个维度（取 kitty 最终值 15）
+window-padding-x = 15
+window-padding-y = 15
+
+# ---------- 光标（对应 kitty cursor_blink_interval）----------
+cursor-style = "block"               # kitty 默认块状；想要细线改 "beam"
+cursor-blink = true
+
+# ---------- 背景（对应 kitty background_opacity / background_blur / dynamic_*）----------
+background-opacity = 1
+background-blur = false
+# Ghostty 无 kitty 的 dynamic_background_opacity；用 inactive-opacity 近似“失焦变暗”
+# inactive-opacity = 0.8
+
+# ---------- macOS（对应 kitty macos_option_as_alt）----------
+macos-option-as-alt = true
+
+# ---------- 滚动（对应 kitty scrollback_lines）----------
+scrollback-limit = 2000
+
+# ---------- Shell 集成（对应 kitty shell_integration enabled）----------
+# Ghostty 默认已启用 shell integration，无需显式配置
+
+# ---------- 快捷键（对应 kitty map *）----------
+# Alt + h/j/k/l 在 split 间移动（对应 neighboring_window）
+keybind = alt+h=goto_split:left
+keybind = alt+j=goto_split:down
+keybind = alt+k=goto_split:up
+keybind = alt+l=goto_split:right
+
+# Cmd + w 关闭（对应 close_window）
+keybind = super+w=close_window
+
+# Cmd + 1..9 切换标签页（对应 goto_tab）
+keybind = super+1=goto_tab:1
+keybind = super+2=goto_tab:2
+keybind = super+3=goto_tab:3
+keybind = super+4=goto_tab:4
+keybind = super+5=goto_tab:5
+keybind = super+6=goto_tab:6
+keybind = super+7=goto_tab:7
+keybind = super+8=goto_tab:8
+keybind = super+9=goto_tab:9
+
+# Cmd + Enter 新窗口（对应 new_window_with_cwd）
+keybind = super+enter=new_window
+
+# ---------- 以下 kitty 特性 Ghostty 不支持，已省略 ----------
+# cursor_trail / cursor_trail_decay           -> Ghostty 无光标拖尾效果
+# enabled_layouts / goto_layout               -> Ghostty 用 split 树，无 tall/stack/grid 等预设布局
+# tab_bar_* (powerline/slanted/模板/活动符号) -> Ghostty tab bar 定制能力极有限，无 powerline/斜切/模板
+# scrollbar_* (全套)                          -> Ghostty 无 GUI 滚动条，靠键盘/触摸板滚动
+# window_border_* / inactive_text_alpha      -> Ghostty 无窗口边框与文本 alpha 自定义（split 分隔线颜色可用 split-divider-color）
+# allow_remote_control                       -> Ghostty 无远程控制；切换主题改 theme 或 ghostty CLI
+# notify_on_cmd_finish                       -> Ghostty 无此精确选项
+# copy_on_select                             -> Ghostty 默认即“选择不复制”，且无此开关（行为已符合 no）
+# dynamic_background_opacity                 -> 见上方 inactive-opacity 近似
+# remember_window_size/position              -> Ghostty 依赖 macOS，可用 initial-window-size 设初始尺寸
+# hide_window_decorations titlebar-only      -> Ghostty macOS 原生集成，无精确对应项
+# mouse_hide_wait                            -> Ghostty 有 mouse-hide-while-typing（bool），无秒数
