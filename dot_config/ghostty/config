@@ -39,29 +39,8 @@ scrollback-limit = 2000
 # ---------- Shell 集成（对应 kitty shell_integration enabled）----------
 # Ghostty 默认已启用 shell integration，无需显式配置
 
-# ---------- 快捷键（对应 kitty map *）----------
-# Alt + h/j/k/l 在 split 间移动（对应 neighboring_window）
-keybind = alt+h=goto_split:left
-keybind = alt+j=goto_split:down
-keybind = alt+k=goto_split:up
-keybind = alt+l=goto_split:right
-
-# Cmd + w 关闭（对应 close_window）
-keybind = super+w=close_window
-
-# Cmd + 1..9 切换标签页（对应 goto_tab）
-keybind = super+1=goto_tab:1
-keybind = super+2=goto_tab:2
-keybind = super+3=goto_tab:3
-keybind = super+4=goto_tab:4
-keybind = super+5=goto_tab:5
-keybind = super+6=goto_tab:6
-keybind = super+7=goto_tab:7
-keybind = super+8=goto_tab:8
-keybind = super+9=goto_tab:9
-
-# Cmd + Enter 新窗口（对应 new_window_with_cwd）
-keybind = super+enter=new_window
+# ---------- 快捷键 ----------
+# 已删除自定义 keybind，恢复 Ghostty 默认快捷键（部分映射在 ghostty 上不好用）
 
 # ---------- 以下 kitty 特性 Ghostty 不支持，已省略 ----------
 # cursor_trail / cursor_trail_decay           -> Ghostty 无光标拖尾效果
