@@ -279,9 +279,9 @@ if.app-id = 'net.kovidgoyal.kitty'
 run = 'layout tiling'
 
 # 终端 (Ghostty)
-[[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty'
-run = 'layout tiling'
+# [[on-window-detected]]
+# if.app-id = 'com.mitchellh.ghostty'
+# run = 'layout tiling'
 
 # 代码编辑器 (VS Code)
 [[on-window-detected]]
