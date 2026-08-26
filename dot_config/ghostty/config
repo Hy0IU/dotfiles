@@ -6,7 +6,8 @@
 
 # ---------- 字体（对应 kitty font_*）----------
 font-family = "JetBrains Mono"
-font-family = "PingFang SC"          # 中文回退
+# 中文回退
+font-family = "PingFang SC"
 font-size = 16
 
 # ---------- 主题（对应 kitty include Catppuccin-Macchiato）----------
@@ -18,8 +19,9 @@ window-padding-x = 15
 window-padding-y = 15
 
 # ---------- 光标（对应 kitty cursor_blink_interval）----------
-cursor-style = "block"               # kitty 默认块状；想要细线改 "beam"
-cursor-blink = true
+# kitty 默认块状；想要细线/竖线请改为 "bar"（Ghostty 没有 "beam"）
+cursor-style = "block"
+cursor-style-blink = true
 
 # ---------- 背景（对应 kitty background_opacity / background_blur / dynamic_*）----------
 background-opacity = 1
